@@ -1,0 +1,549 @@
+@view-transition {
+  navigation: auto;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --u: min(1vh, calc(1vw * 9 / 16));
+  --top: calc((100vh - 100 * var(--u)) / 2);
+}
+
+html {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: none;
+  scrollbar-width: none;
+  background: #111;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  height: 100vh;
+}
+
+.scene, .sticky {
+  height: 100vh;
+  width: max-content;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100vh;
+}
+
+.room {
+  position: relative;
+  height: 100vh;
+  flex: none;
+  overflow: hidden;
+}
+
+.room::before, .room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.room::after {
+  background: radial-gradient(circle, rgba(60, 0, 40, .5) 1px, transparent 1.7px) 0 0 / 5px 5px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.room > * {
+  position: absolute;
+  z-index: 1;
+}
+
+input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flowers {
+  width: calc(var(--w) * var(--u));
+}
+
+.flowers::before {
+  background: url(img/bouquet.jpg) center / cover;
+  filter: url(#pastel) blur(1px);
+}
+
+.inset {
+  left: calc(70 * var(--u));
+  top: calc(var(--top) + 16 * var(--u));
+  width: calc(54 * var(--u));
+  height: calc(70 * var(--u));
+  background: url(img/bouquet.jpg) 62% 70% / 360% auto;
+  filter: url(#vivid);
+}
+
+.flower {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--top) + var(--y) * var(--u));
+  cursor: zoom-in;
+}
+
+.flower > img {
+  display: block;
+  height: calc(var(--h) * var(--u));
+  rotate: calc(var(--r) * 1deg);
+  filter: brightness(0) invert(1) blur(.15vh);
+  transition: filter .4s, scale .2s;
+}
+
+.flower:hover > img {
+  scale: 1.03;
+  filter: brightness(0) invert(1) drop-shadow(0 0 2vh #fff);
+}
+
+.win {
+  position: absolute;
+  left: calc(var(--wx) * var(--u));
+  top: calc(var(--wy) * var(--u));
+  z-index: 5;
+  width: calc(28 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url(img/bouquet.jpg) no-repeat;
+  filter: saturate(1.1) brightness(1.05);
+  box-shadow:
+    inset 0 0 2.5vh rgba(255, 255, 255, .55),
+    inset 0 -1.5vh 3vh rgba(60, 0, 40, .25),
+    0 2vh 5vh rgba(120, 0, 60, .3);
+  display: none;
+  animation: pop .4s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+.win i, .win img {
+  display: none;
+}
+
+.win::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 38% 22% at 32% 22%, rgba(255, 255, 255, .75), transparent 70%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgba(255, 255, 255, .25) 72%, transparent 80%);
+  pointer-events: none;
+}
+
+.flower:nth-of-type(8n+1) .win { background-size: 815% auto; background-position: 37.3% 36.1%; }
+.flower:nth-of-type(8n+2) .win { background-size: 560% auto; background-position: 54.3% 76.3%; }
+.flower:nth-of-type(8n+3) .win { background-size: 1211% auto; background-position: 54.2% 29.4%; }
+.flower:nth-of-type(8n+4) .win { background-size: 734% auto; background-position: 81.4% 65.5%; }
+.flower:nth-of-type(8n+5) .win { background-size: 747% auto; background-position: 77.8% 79.0%; }
+.flower:nth-of-type(8n+6) .win { background-size: 1244% auto; background-position: 56.6% 10.6%; }
+.flower:nth-of-type(8n+7) .win { background-size: 493% auto; background-position: 69.2% 100.0%; }
+.flower:nth-of-type(8n+8) .win { background-size: 1093% auto; background-position: 63.4% 13.0%; }
+
+.flower input:checked ~ .win {
+  display: block;
+}
+
+.flower:has(input:checked) {
+  z-index: 10;
+}
+
+@keyframes pop {
+  0%   { scale: .3;   opacity: 0; filter: blur(2vh) saturate(1.1); }
+  60%  { scale: 1.08; opacity: 1; filter: blur(0) saturate(1.1) brightness(1.05); }
+  100% { scale: 1; }
+}
+
+.shade {
+  width: calc(var(--w) * var(--u));
+  background: #f6c9dc;
+}
+
+.shade::before {
+  background:
+    url(img/ground.jpg) 0 100% / auto calc(100 * var(--u)) no-repeat,
+    url(img/sky.jpg) center top / cover;
+  filter: url(#rose) brightness(1.08);
+}
+
+.shade::after {
+  opacity: .6;
+}
+
+.pp {
+  left: calc(var(--x) * var(--u));
+  bottom: calc(var(--b) * var(--u));
+  z-index: calc(100 - var(--b));
+  height: calc(var(--h) * var(--u));
+  animation: stroll var(--d) var(--dl) linear infinite;
+  cursor: help;
+}
+
+@keyframes stroll {
+  0%   { translate: 0 0; opacity: 0; }
+  6%   { opacity: 1; }
+  94%  { opacity: 1; }
+  100% { translate: calc(var(--go) * var(--u)) 0; opacity: 0; }
+}
+
+.pp img {
+  display: block;
+  height: 100%;
+}
+
+.pp .me {
+  position: relative;
+  scale: var(--f) 1;
+  opacity: 0;
+  transition: opacity .35s, filter .35s;
+  animation: step .5s ease-in-out infinite alternate;
+}
+
+@keyframes step {
+  to { translate: 0 -.8vh; }
+}
+
+.pp .sh {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: skewX(-52deg) scaleY(.5) scaleX(var(--f));
+  filter: url(#shade);
+  opacity: .62;
+  mix-blend-mode: multiply;
+  transition: opacity .35s;
+}
+
+.pp:hover .me { opacity: 1; filter: saturate(1.3) contrast(1.05); }
+.pp:hover .sh { opacity: .8; }
+
+.pp.still, .pp.still .me { animation: none; }
+
+.home {
+  overflow: hidden;
+  background: #2a0620;
+}
+
+.world {
+  --W: max(100vw, calc(100vh * 2576 / 1449));
+  position: fixed;
+  top: 50%;
+  left: clamp(calc(100vw - var(--W)), calc(50vw - var(--W) * .37), 0px);
+  width: var(--W);
+  aspect-ratio: 2576 / 1449;
+  translate: 0 -50%;
+}
+
+.world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(img/jojoworld.jpg) center / 100% 100%;
+  filter: url(#rose);
+}
+
+.world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(60, 0, 40, .45) 1px, transparent 1.7px) 0 0 / 5px 5px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.char {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url(img/jojoworld.jpg) center / 100% 100%;
+  filter: saturate(1.35) contrast(1.05);
+  opacity: 0;
+  transition: opacity .25s;
+  cursor: zoom-in;
+}
+
+.char:hover {
+  opacity: 1;
+}
+
+.othello {
+  overflow: hidden;
+  background: #2a0620;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+}
+
+.floor {
+  position: fixed;
+  inset: -2vh;
+  background: url(img/floor.jpg) center 70% / cover;
+  filter: url(#rose) blur(.3vh);
+}
+
+.floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(60, 0, 40, .45) 1px, transparent 1.7px) 0 0 / 5px 5px;
+  mix-blend-mode: multiply;
+}
+
+.board {
+  position: relative;
+  width: min(84vh, 84vw);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+}
+
+.cell {
+  position: relative;
+  perspective: 60vh;
+}
+
+.cell input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cell label {
+  position: absolute;
+  inset: 0; z-index: 2;
+  cursor: grab;
+  display: none;
+}
+.cell:has(.s-e:checked) .to-p,
+.cell:has(.s-b:checked) .to-p,
+.cell:has(.s-p:checked) .to-b { display: block; }
+
+.disc {
+  position: absolute;
+  inset: 9%;
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.3, 1.4, .5, 1), scale .35s cubic-bezier(.2, 1.4, .4, 1);
+  scale: 0;
+  pointer-events: none;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  background: url(img/bouquet.jpg) no-repeat;
+  box-shadow:
+    inset 0 0 1.2vh rgba(255, 255, 255, .55),
+    inset 0 -.8vh 1.5vh rgba(60, 0, 40, .25),
+    0 .8vh 1.6vh rgba(120, 0, 60, .35);
+}
+
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 38% 22% at 32% 22%, rgba(255, 255, 255, .7), transparent 70%);
+}
+
+.face.pink {
+  background-size: 815% auto;
+  background-position: 37.3% 36.1%;
+}
+
+.face.blue {
+  background-size: 900% auto;
+  background-position: 52.5% 77%;
+  transform: rotateY(180deg);
+}
+
+.face.pink { filter: url(#bw-white); }
+.face.blue { filter: url(#bw-black); }
+
+.face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, .55) .9px, transparent 1.5px) 0 0 / 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+.face.blue::before {
+  background: radial-gradient(circle, rgba(255, 255, 255, .45) .9px, transparent 1.5px) 0 0 / 4px 4px;
+  mix-blend-mode: screen;
+}
+
+.cell:has(.s-p:checked) .disc {
+  scale: 1;
+  transform: rotateY(0deg);
+}
+
+.cell:has(.s-b:checked) .disc {
+  scale: 1;
+  transform: rotateY(180deg);
+}
+
+.cell:has(.s-e:checked):hover .disc {
+  scale: .85;
+  opacity: .35;
+}
+
+.poem {
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  cursor: cell;
+}
+
+.grid {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(10, 1fr) / repeat(16, 1fr);
+}
+
+.grid i {
+  background: url(img/poem.jpg) center / contain no-repeat fixed;
+  filter: invert(1) sepia(.2) brightness(.95);
+  opacity: 0;
+  transition: opacity 1.5s;
+  mask: radial-gradient(#000 50%, transparent 95%);
+}
+
+.grid i:hover {
+  opacity: 1;
+  transition: opacity .1s;
+}
+
+.mk {
+  height: 100vh;
+  overflow: hidden;
+  background: #f3dbe6;
+}
+
+.mk > input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  background: url(img/sky.jpg) center / cover;
+  filter: url(#rose);
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(60, 0, 40, .4) 1px, transparent 1.7px) 0 0 / 5px 5px;
+  mix-blend-mode: multiply;
+}
+
+.miku {
+  position: fixed;
+  left: var(--x);
+  bottom: var(--b);
+  height: var(--h);
+  translate: -50% 0;
+  rotate: var(--r);
+  display: none;
+  filter: drop-shadow(0 1vh 1.2vh rgba(60, 0, 35, .35));
+  animation: drop .9s cubic-bezier(.5, 0, .75, 0) both, land .5s .9s ease-out;
+}
+
+@keyframes drop {
+  from { translate: -50% -130vh; rotate: calc(var(--r) + 140deg); }
+  to   { translate: -50% 0;      rotate: var(--r); }
+}
+
+@keyframes land {
+  30% { translate: -50% -4vh; scale: 1.04 .94; }
+  60% { translate: -50% 0;    scale: .98 1.02; }
+}
+
+.mk:has(#s1:checked, #s2:checked, #s3:checked, #s4:checked, #s5:checked, #s6:checked, #s7:checked, #s8:checked, #s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m1 { display: block; }
+.mk:has(#s2:checked, #s3:checked, #s4:checked, #s5:checked, #s6:checked, #s7:checked, #s8:checked, #s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m2 { display: block; }
+.mk:has(#s3:checked, #s4:checked, #s5:checked, #s6:checked, #s7:checked, #s8:checked, #s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m3 { display: block; }
+.mk:has(#s4:checked, #s5:checked, #s6:checked, #s7:checked, #s8:checked, #s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m4 { display: block; }
+.mk:has(#s5:checked, #s6:checked, #s7:checked, #s8:checked, #s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m5 { display: block; }
+.mk:has(#s6:checked, #s7:checked, #s8:checked, #s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m6 { display: block; }
+.mk:has(#s7:checked, #s8:checked, #s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m7 { display: block; }
+.mk:has(#s8:checked, #s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m8 { display: block; }
+.mk:has(#s9:checked, #s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m9 { display: block; }
+.mk:has(#s10:checked, #s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m10 { display: block; }
+.mk:has(#s11:checked, #s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m11 { display: block; }
+.mk:has(#s12:checked, #s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m12 { display: block; }
+.mk:has(#s13:checked, #s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m13 { display: block; }
+.mk:has(#s14:checked, #s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m14 { display: block; }
+.mk:has(#s15:checked, #s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m15 { display: block; }
+.mk:has(#s16:checked, #s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m16 { display: block; }
+.mk:has(#s17:checked, #s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m17 { display: block; }
+.mk:has(#s18:checked, #s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m18 { display: block; }
+.mk:has(#s19:checked, #s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m19 { display: block; }
+.mk:has(#s20:checked, #s21:checked, #s22:checked, #s23:checked, #s24:checked) .m20 { display: block; }
+.mk:has(#s21:checked, #s22:checked, #s23:checked, #s24:checked) .m21 { display: block; }
+.mk:has(#s22:checked, #s23:checked, #s24:checked) .m22 { display: block; }
+.mk:has(#s23:checked, #s24:checked) .m23 { display: block; }
+.mk:has(#s24:checked) .m24 { display: block; }
+
+.press {
+  position: fixed;
+  right: 6vh; top: 6vh;
+  z-index: 10;
+  width: 11vh;
+  aspect-ratio: 1;
+}
+
+.btn {
+  position: absolute;
+  inset: 0;
+  display: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: radial-gradient(circle at 40% 35%, #ff7fbf, #e0187a 60%, #9c0a52);
+  box-shadow: 0 1.2vh 0 #6e0638, 0 2vh 3vh rgba(60, 0, 35, .4);
+  transition: translate .08s, box-shadow .08s;
+}
+
+.btn:active { translate: 0 1vh; box-shadow: 0 .2vh 0 #6e0638, 0 1vh 1.5vh rgba(60, 0, 35, .4); }
+.mk:has(#s0:checked) .b0,
+.mk:has(#s1:checked) .b1,
+.mk:has(#s2:checked) .b2,
+.mk:has(#s3:checked) .b3,
+.mk:has(#s4:checked) .b4,
+.mk:has(#s5:checked) .b5,
+.mk:has(#s6:checked) .b6,
+.mk:has(#s7:checked) .b7,
+.mk:has(#s8:checked) .b8,
+.mk:has(#s9:checked) .b9,
+.mk:has(#s10:checked) .b10,
+.mk:has(#s11:checked) .b11,
+.mk:has(#s12:checked) .b12,
+.mk:has(#s13:checked) .b13,
+.mk:has(#s14:checked) .b14,
+.mk:has(#s15:checked) .b15,
+.mk:has(#s16:checked) .b16,
+.mk:has(#s17:checked) .b17,
+.mk:has(#s18:checked) .b18,
+.mk:has(#s19:checked) .b19,
+.mk:has(#s20:checked) .b20,
+.mk:has(#s21:checked) .b21,
+.mk:has(#s22:checked) .b22,
+.mk:has(#s23:checked) .b23,
+.mk:has(#s24:checked) .b24 { display: block; }

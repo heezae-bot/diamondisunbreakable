@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>시선 너머</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="rose" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues=".22 .55 .86 .98 1 1"/>
+        <feFuncG type="discrete" tableValues=".05 .10 .28 .55 .80 .95"/>
+        <feFuncB type="discrete" tableValues=".20 .36 .55 .72 .84 .92"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="shade" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#4a0030"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </svg>
+
+  <main class="scene">
+    <div class="sticky">
+      <div class="track">
+        <section class="room shade" style="--w:330">
+          <div class="pp" style="--x:20; --b:4; --h:49; --f:-1; --go:-75; --d:21s; --dl:-4s">
+            <img class="sh" src="img/s1.png" alt=""><img class="me" src="img/s1.png" alt="">
+          </div>
+          <div class="pp" style="--x:40; --b:26; --h:32; --f:-1; --go:-54; --d:26s; --dl:-1s">
+            <img class="sh" src="img/s2.png" alt=""><img class="me" src="img/s2.png" alt="">
+          </div>
+          <div class="pp" style="--x:62; --b:14; --h:42; --f:1; --go:73; --d:24s; --dl:-3s">
+            <img class="sh" src="img/s5.png" alt=""><img class="me" src="img/s5.png" alt="">
+          </div>
+          <div class="pp" style="--x:80; --b:34; --h:26; --f:1; --go:82; --d:25s; --dl:-1s">
+            <img class="sh" src="img/c3.png" alt=""><img class="me" src="img/c3.png" alt="">
+          </div>
+          <div class="pp" style="--x:100; --b:8; --h:46; --f:1; --go:55; --d:19s; --dl:-1s">
+            <img class="sh" src="img/m1.png" alt=""><img class="me" src="img/m1.png" alt="">
+          </div>
+          <div class="pp" style="--x:118; --b:20; --h:37; --f:1; --go:54; --d:22s; --dl:-13s">
+            <img class="sh" src="img/m2.png" alt=""><img class="me" src="img/m2.png" alt="">
+          </div>
+          <div class="pp" style="--x:140; --b:30; --h:30; --f:1; --go:85; --d:19s; --dl:-2s">
+            <img class="sh" src="img/f1.png" alt=""><img class="me" src="img/f1.png" alt="">
+          </div>
+          <div class="pp" style="--x:160; --b:2; --h:50; --f:-1; --go:-86; --d:22s; --dl:-1s">
+            <img class="sh" src="img/p4.png" alt=""><img class="me" src="img/p4.png" alt="">
+          </div>
+          <div class="pp" style="--x:182; --b:24; --h:34; --f:-1; --go:-90; --d:17s; --dl:-7s">
+            <img class="sh" src="img/a1.png" alt=""><img class="me" src="img/a1.png" alt="">
+          </div>
+          <div class="pp" style="--x:200; --b:12; --h:43; --f:1; --go:53; --d:26s; --dl:-18s">
+            <img class="sh" src="img/a2.png" alt=""><img class="me" src="img/a2.png" alt="">
+          </div>
+          <div class="pp" style="--x:222; --b:36; --h:25; --f:-1; --go:-75; --d:25s; --dl:-18s">
+            <img class="sh" src="img/a3.png" alt=""><img class="me" src="img/a3.png" alt="">
+          </div>
+          <div class="pp" style="--x:240; --b:16; --h:40; --f:-1; --go:-52; --d:16s; --dl:-7s">
+            <img class="sh" src="img/s1.png" alt=""><img class="me" src="img/s1.png" alt="">
+          </div>
+          <div class="pp" style="--x:262; --b:6; --h:48; --f:1; --go:68; --d:24s; --dl:-4s">
+            <img class="sh" src="img/f1.png" alt=""><img class="me" src="img/f1.png" alt="">
+          </div>
+          <div class="pp" style="--x:280; --b:28; --h:31; --f:1; --go:84; --d:22s; --dl:-4s">
+            <img class="sh" src="img/c3.png" alt=""><img class="me" src="img/c3.png" alt="">
+          </div>
+          <div class="pp" style="--x:300; --b:10; --h:44; --f:1; --go:85; --d:17s; --dl:-9s">
+            <img class="sh" src="img/s5.png" alt=""><img class="me" src="img/s5.png" alt="">
+          </div>
+          <div class="pp" style="--x:150; --b:40; --h:22; --f:1; --go:56; --d:26s; --dl:-5s">
+            <img class="sh" src="img/m2.png" alt=""><img class="me" src="img/m2.png" alt="">
+          </div>
+          <div class="pp still" style="--x:128; --b:18; --h:26; --f:1; --go:0; --d:20s; --dl:0s">
+            <img class="sh" src="img/p6.png" alt=""><img class="me" src="img/p6.png" alt="">
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  
+</body>
+</html>
