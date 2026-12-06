@@ -1,7 +1,3 @@
-@view-transition {
-  navigation: auto;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -114,30 +110,13 @@ input[type="checkbox"] {
   z-index: 5;
   width: calc(28 * var(--u));
   aspect-ratio: 1;
-  border-radius: 50%;
   background: url(img/bouquet.jpg) no-repeat;
-  filter: saturate(1.1) brightness(1.05);
-  box-shadow:
-    inset 0 0 2.5vh rgba(255, 255, 255, .55),
-    inset 0 -1.5vh 3vh rgba(60, 0, 40, .25),
-    0 2vh 5vh rgba(120, 0, 60, .3);
   display: none;
-  animation: pop .4s cubic-bezier(.2, 1.4, .4, 1);
+  animation: pop .3s ease-out;
 }
 
 .win i, .win img {
   display: none;
-}
-
-.win::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse 38% 22% at 32% 22%, rgba(255, 255, 255, .75), transparent 70%),
-    radial-gradient(circle at 50% 50%, transparent 62%, rgba(255, 255, 255, .25) 72%, transparent 80%);
-  pointer-events: none;
 }
 
 .flower:nth-of-type(8n+1) .win { background-size: 815% auto; background-position: 37.3% 36.1%; }
@@ -158,9 +137,8 @@ input[type="checkbox"] {
 }
 
 @keyframes pop {
-  0%   { scale: .3;   opacity: 0; filter: blur(2vh) saturate(1.1); }
-  60%  { scale: 1.08; opacity: 1; filter: blur(0) saturate(1.1) brightness(1.05); }
-  100% { scale: 1; }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 .shade {
@@ -218,8 +196,8 @@ input[type="checkbox"] {
   bottom: 0;
   transform-origin: 50% 100%;
   transform: skewX(-52deg) scaleY(.5) scaleX(var(--f));
-  filter: url(#shade);
-  opacity: .62;
+  filter: brightness(0) blur(.3vh);
+  opacity: .5;
   mix-blend-mode: multiply;
   transition: opacity .35s;
 }
@@ -235,13 +213,18 @@ input[type="checkbox"] {
 }
 
 .world {
-  --W: max(100vw, calc(100vh * 2576 / 1449));
   position: fixed;
+  left: 50%;
   top: 50%;
-  left: clamp(calc(100vw - var(--W)), calc(50vw - var(--W) * .37), 0px);
-  width: var(--W);
+  width: max(100vw, calc(100vh * 2576 / 1449));
   aspect-ratio: 2576 / 1449;
-  translate: 0 -50%;
+  translate: -50% -50%;
+}
+
+@media (max-aspect-ratio: 4 / 3) {
+  .world {
+    translate: -37% -50%;
+  }
 }
 
 .world::before {
@@ -310,7 +293,6 @@ input[type="checkbox"] {
 
 .cell {
   position: relative;
-  perspective: 60vh;
 }
 
 .cell input {
@@ -321,10 +303,12 @@ input[type="checkbox"] {
 
 .cell label {
   position: absolute;
-  inset: 0; z-index: 2;
+  inset: 0;
+  z-index: 2;
   cursor: grab;
   display: none;
 }
+
 .cell:has(.s-e:checked) .to-p,
 .cell:has(.s-b:checked) .to-p,
 .cell:has(.s-p:checked) .to-b { display: block; }
@@ -332,9 +316,8 @@ input[type="checkbox"] {
 .disc {
   position: absolute;
   inset: 9%;
-  transform-style: preserve-3d;
-  transition: transform .55s cubic-bezier(.3, 1.4, .5, 1), scale .35s cubic-bezier(.2, 1.4, .4, 1);
   scale: 0;
+  transition: scale .3s;
   pointer-events: none;
 }
 
@@ -342,8 +325,8 @@ input[type="checkbox"] {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  backface-visibility: hidden;
   background: url(img/bouquet.jpg) no-repeat;
+  transition: opacity .4s;
   box-shadow:
     inset 0 0 1.2vh rgba(255, 255, 255, .55),
     inset 0 -.8vh 1.5vh rgba(60, 0, 40, .25),
@@ -361,16 +344,15 @@ input[type="checkbox"] {
 .face.pink {
   background-size: 815% auto;
   background-position: 37.3% 36.1%;
+  filter: url(#bw-white);
 }
 
 .face.blue {
   background-size: 900% auto;
   background-position: 52.5% 77%;
-  transform: rotateY(180deg);
+  filter: url(#bw-black);
+  opacity: 0;
 }
-
-.face.pink { filter: url(#bw-white); }
-.face.blue { filter: url(#bw-black); }
 
 .face::before {
   content: "";
@@ -386,14 +368,13 @@ input[type="checkbox"] {
   mix-blend-mode: screen;
 }
 
-.cell:has(.s-p:checked) .disc {
-  scale: 1;
-  transform: rotateY(0deg);
-}
-
+.cell:has(.s-p:checked) .disc,
 .cell:has(.s-b:checked) .disc {
   scale: 1;
-  transform: rotateY(180deg);
+}
+
+.cell:has(.s-b:checked) .face.blue {
+  opacity: 1;
 }
 
 .cell:has(.s-e:checked):hover .disc {
